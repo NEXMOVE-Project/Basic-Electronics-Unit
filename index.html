@@ -378,31 +378,51 @@
             border-radius: 4px;
         }
 
-        /* Project Showcase Photo Frame with Animated Glow Border */
+        /* Project Showcase Photo Frame with Perimeter Mystery Machine Patrol Animation */
         .showcase-wrapper {
             max-width: 940px;
             margin: 0 auto;
-            padding: 12px;
-            background: linear-gradient(135deg, var(--navy-dark), var(--mystery-teal), var(--neon-lime), var(--mystery-orange));
-            background-size: 250% 250%;
-            animation: gradientFlow 8s ease infinite;
-            border-radius: 28px;
-            box-shadow: 0 22px 50px rgba(4, 33, 71, 0.22);
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+            padding: 24px;
+            border-radius: 30px;
             position: relative;
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.85), rgba(236, 248, 224, 0.72));
+            border: 2px dashed rgba(0, 153, 153, 0.35);
+            box-shadow: 0 22px 50px rgba(4, 33, 71, 0.14);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.35s ease;
         }
 
         .showcase-wrapper:hover {
-            transform: translateY(-6px) scale(1.01);
-            box-shadow: 0 28px 60px rgba(4, 33, 71, 0.3);
+            transform: translateY(-5px);
+            border-color: rgba(255, 107, 26, 0.55);
+            box-shadow: 0 28px 60px rgba(4, 33, 71, 0.22);
+        }
+
+        /* Orbiting Mystery Machine Van Around the Frame Perimeter */
+        .frame-patrol-van {
+            position: absolute;
+            width: 74px;
+            height: 34px;
+            z-index: 6;
+            pointer-events: none;
+            filter: drop-shadow(0 6px 10px rgba(4, 33, 71, 0.32));
+            animation: patrolFramePerimeter 16s linear infinite;
+        }
+
+        .frame-patrol-van .van-wheel {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: spinWheel 0.55s linear infinite;
         }
 
         .showcase-frame {
             position: relative;
+            z-index: 1;
             width: 100%;
             min-height: 440px;
             background: radial-gradient(circle at top right, #06356b 0%, var(--navy-dark) 100%);
-            border-radius: 18px;
+            border-radius: 20px;
+            border: 4px solid var(--navy-dark);
+            box-shadow: inset 0 0 0 2px rgba(153, 190, 46, 0.45), 0 14px 32px rgba(4, 33, 71, 0.2);
             overflow: hidden;
             display: flex;
             align-items: center;
@@ -415,7 +435,7 @@
             max-height: 560px;
             object-fit: cover;
             display: block;
-            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .showcase-wrapper:hover .showcase-frame img {
@@ -430,21 +450,27 @@
             border: 3px solid var(--neon-lime);
             z-index: 3;
             pointer-events: none;
-            opacity: 0.85;
+            opacity: 0.9;
+            transition: transform 0.3s ease, border-color 0.3s ease;
         }
         .corner-tl { top: 14px; left: 14px; border-right: none; border-bottom: none; border-top-left-radius: 8px; }
         .corner-tr { top: 14px; right: 14px; border-left: none; border-bottom: none; border-top-right-radius: 8px; }
         .corner-bl { bottom: 14px; left: 14px; border-right: none; border-top: none; border-bottom-left-radius: 8px; }
         .corner-br { bottom: 14px; right: 14px; border-left: none; border-top: none; border-bottom-right-radius: 8px; }
 
+        .showcase-wrapper:hover .frame-corner {
+            border-color: var(--mystery-orange);
+            transform: scale(1.08);
+        }
+
         .showcase-badge {
             position: absolute;
             bottom: 18px;
             left: 18px;
             z-index: 3;
-            background: rgba(4, 33, 71, 0.82);
+            background: rgba(4, 33, 71, 0.86);
             backdrop-filter: blur(8px);
-            border: 1px solid rgba(153, 190, 46, 0.55);
+            border: 1px solid rgba(153, 190, 46, 0.6);
             color: #ffffff;
             padding: 8px 18px;
             border-radius: 30px;
@@ -925,6 +951,60 @@
             30% { transform: rotate(55deg) scale(1.18); }
             60% { transform: rotate(35deg) scale(1.18); }
         }
+
+        /* Scooby-Doo Van Patrolling Around Photo Frame Perimeter */
+        @keyframes patrolFramePerimeter {
+            0% {
+                top: -15px;
+                left: 8%;
+                transform: rotate(0deg);
+            }
+            23% {
+                top: -15px;
+                left: calc(100% - 82px);
+                transform: rotate(0deg);
+            }
+            26% {
+                top: -15px;
+                left: calc(100% - 54px);
+                transform: rotate(90deg);
+            }
+            48% {
+                top: calc(100% - 48px);
+                left: calc(100% - 54px);
+                transform: rotate(90deg);
+            }
+            51% {
+                top: calc(100% - 19px);
+                left: calc(100% - 82px);
+                transform: rotate(180deg);
+            }
+            73% {
+                top: calc(100% - 19px);
+                left: 8%;
+                transform: rotate(180deg);
+            }
+            76% {
+                top: calc(100% - 48px);
+                left: -20px;
+                transform: rotate(270deg);
+            }
+            98% {
+                top: 18px;
+                left: -20px;
+                transform: rotate(270deg);
+            }
+            100% {
+                top: -15px;
+                left: 8%;
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes spinWheel {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
     </style>
 </head>
 <body>
@@ -994,6 +1074,26 @@
         <section id="showcase" class="reveal">
             <h2 class="section-title">Project Showcase</h2>
             <div class="showcase-wrapper">
+                <!-- Scooby-Doo Mystery Machine Van Patrolling Around the Frame -->
+                <svg class="frame-patrol-van" viewBox="0 0 120 55" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 12 Q10 6 18 6 L88 6 Q98 6 105 18 L112 28 Q114 32 114 38 L114 42 L6 42 L6 18 Q6 12 10 12 Z" fill="#009999" stroke="#042147" stroke-width="2.5"/>
+                    <path d="M6 25 Q30 17 55 26 T113 28 L114 38 L6 38 Z" fill="#99be2e"/>
+                    <circle cx="48" cy="28" r="5.5" fill="#FF6B1A"/>
+                    <circle cx="48" cy="28" r="2" fill="#E5C158"/>
+                    <path d="M84 10 L96 10 L104 22 L84 22 Z" fill="#dbeafe" stroke="#042147" stroke-width="2"/>
+                    <rect x="16" y="11" width="24" height="10" rx="2" fill="#dbeafe" stroke="#042147" stroke-width="2"/>
+                    <g class="van-wheel">
+                        <circle cx="28" cy="43" r="9" fill="#042147"/>
+                        <circle cx="28" cy="43" r="4.5" fill="#FF6B1A"/>
+                        <line x1="28" y1="34" x2="28" y2="52" stroke="#E5C158" stroke-width="1.4"/>
+                    </g>
+                    <g class="van-wheel">
+                        <circle cx="90" cy="43" r="9" fill="#042147"/>
+                        <circle cx="90" cy="43" r="4.5" fill="#FF6B1A"/>
+                        <line x1="90" y1="34" x2="90" y2="52" stroke="#E5C158" stroke-width="1.4"/>
+                    </g>
+                </svg>
+
                 <div class="showcase-frame">
                     <span class="frame-corner corner-tl"></span>
                     <span class="frame-corner corner-tr"></span>
