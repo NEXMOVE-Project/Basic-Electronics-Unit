@@ -378,456 +378,122 @@
             border-radius: 4px;
         }
 
-        /* Video Box with Animated Glow Border */
-        .video-wrapper {
-            max-width: 920px;
+        /* Project Showcase Photo Frame with Animated Glow Border */
+        .showcase-wrapper {
+            max-width: 940px;
             margin: 0 auto;
-            padding: 10px;
+            padding: 12px;
             background: linear-gradient(135deg, var(--navy-dark), var(--mystery-teal), var(--neon-lime), var(--mystery-orange));
             background-size: 250% 250%;
             animation: gradientFlow 8s ease infinite;
-            border-radius: 26px;
-            box-shadow: 0 22px 50px rgba(4, 33, 71, 0.2);
+            border-radius: 28px;
+            box-shadow: 0 22px 50px rgba(4, 33, 71, 0.22);
             transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+            position: relative;
         }
 
-        .video-wrapper:hover {
+        .showcase-wrapper:hover {
             transform: translateY(-6px) scale(1.01);
-            box-shadow: 0 28px 60px rgba(4, 33, 71, 0.28);
+            box-shadow: 0 28px 60px rgba(4, 33, 71, 0.3);
         }
 
-        .video-box {
+        .showcase-frame {
             position: relative;
             width: 100%;
-            padding-bottom: 56.25%;
-            background: #000;
+            min-height: 440px;
+            background: radial-gradient(circle at top right, #06356b 0%, var(--navy-dark) 100%);
             border-radius: 18px;
             overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .video-box iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
+        .showcase-frame img {
             width: 100%;
-            height: 100%;
-            border: none;
+            height: auto;
+            max-height: 560px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        <!DOCTYPE html>
-<html lang="en" dir="ltr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEXMOVE | Automated Conveyor System</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --navy-dark: #042147;
-            --royal-blue: #004B87;
-            --mystery-teal: #009999;
-            --neon-lime: #99be2e;
-            --lime-bright: #b5dc38;
-            --mystery-orange: #FF6B1A;
-            --olive-accent: #7A8B1E;
-            --gold-accent: #E5C158;
-            --scooby-brown: #8B5A2B;
-            --bg-cream: #F9FCF2;
-            --card-bg: #FFFFFF;
-            --text-main: #0A2540;
-            --text-muted: #52667A;
+        .showcase-wrapper:hover .showcase-frame img {
+            transform: scale(1.025);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', 'Cairo', sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-cream);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Animated Mystery Machine Retro Flower & Psychedelic Background Pattern */
-        .mystery-bg-layer {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            opacity: 0.55;
-            background-image: 
-                radial-gradient(circle at 8% 15%, rgba(153, 190, 46, 0.22) 0%, transparent 32%),
-                radial-gradient(circle at 92% 35%, rgba(0, 153, 153, 0.14) 0%, transparent 38%),
-                radial-gradient(circle at 15% 85%, rgba(255, 107, 26, 0.10) 0%, transparent 35%),
-                url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg transform='translate(35, 35)' fill='%2399be2e' fill-opacity='0.14'%3E%3Ccircle cx='15' cy='5' r='5'/%3E%3Ccircle cx='24' cy='11' r='5'/%3E%3Ccircle cx='21' cy='22' r='5'/%3E%3Ccircle cx='9' cy='22' r='5'/%3E%3Ccircle cx='6' cy='11' r='5'/%3E%3Ccircle cx='15' cy='14' r='4' fill='%23FF6B1A' fill-opacity='0.22'/%3E%3C/g%3E%3Cg transform='translate(125, 115) scale(0.8)' fill='%23009999' fill-opacity='0.13'%3E%3Ccircle cx='15' cy='5' r='5'/%3E%3Ccircle cx='24' cy='11' r='5'/%3E%3Ccircle cx='21' cy='22' r='5'/%3E%3Ccircle cx='9' cy='22' r='5'/%3E%3Ccircle cx='6' cy='11' r='5'/%3E%3Ccircle cx='15' cy='14' r='4' fill='%23E5C158' fill-opacity='0.3'/%3E%3C/g%3E%3Cpath d='M90 15 L93 21 L99 22 L94 26 L95 32 L90 29 L85 32 L86 26 L81 22 L87 21 Z' fill='%23004B87' fill-opacity='0.07'/%3E%3C/g%3E%3C/svg%3E");
-            animation: driftPattern 45s linear infinite;
-        }
-
-        /* Top Scroll Progress Indicator */
-        .scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 5px;
-            width: 0%;
-            background: linear-gradient(90deg, var(--mystery-teal), var(--neon-lime), var(--mystery-orange));
-            z-index: 9999;
-            box-shadow: 0 0 12px rgba(153, 190, 46, 0.7);
-            transition: width 0.1s linear;
-        }
-
-        /* Hero Header with Mystery Machine Wave & Floating Shapes */
-        header {
-            text-align: center;
-            padding: 5rem 1.5rem 5.2rem;
-            background: linear-gradient(135deg, var(--navy-dark) 0%, #023366 50%, #005f73 100%);
-            color: #ffffff;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Subtle Psychedelic Wave Pattern inside Hero */
-        header::before {
-            content: '';
+        /* Decorative Corner Accents inside Frame */
+        .frame-corner {
             position: absolute;
-            inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 60 Q 30 35, 60 60 T 120 60' fill='none' stroke='%2399be2e' stroke-width='2' stroke-opacity='0.12'/%3E%3Cpath d='M0 85 Q 30 60, 60 85 T 120 85' fill='none' stroke='%23FF6B1A' stroke-width='1.5' stroke-opacity='0.1'/%3E%3Cg transform='translate(80, 20)' fill='%23b5dc38' fill-opacity='0.1'%3E%3Ccircle cx='10' cy='3' r='3.5'/%3E%3Ccircle cx='16' cy='8' r='3.5'/%3E%3Ccircle cx='14' cy='15' r='3.5'/%3E%3Ccircle cx='6' cy='15' r='3.5'/%3E%3Ccircle cx='4' cy='8' r='3.5'/%3E%3C/g%3E%3C/svg%3E");
-            animation: driftPattern 30s linear infinite;
-            pointer-events: none;
-        }
-
-        /* Floating Glowing Orbs in Header */
-        .hero-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(55px);
-            pointer-events: none;
-            animation: pulseOrb 8s ease-in-out infinite alternate;
-        }
-        .orb-1 {
-            width: 260px;
-            height: 260px;
-            background: rgba(153, 190, 46, 0.25);
-            top: -60px;
-            left: -40px;
-        }
-        .orb-2 {
-            width: 300px;
-            height: 300px;
-            background: rgba(255, 107, 26, 0.16);
-            bottom: -40px;
-            right: -50px;
-            animation-delay: 2s;
-        }
-
-        /* Animated Conveyor Belt Strip + Mini Mystery Machine Van */
-        .conveyor-stage {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 36px;
-            pointer-events: none;
-            z-index: 5;
-        }
-
-        .mini-mystery-van {
-            position: absolute;
-            bottom: 8px;
-            left: -90px;
-            width: 64px;
+            width: 28px;
             height: 28px;
-            animation: driveVan 14s linear infinite;
-            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4));
+            border: 3px solid var(--neon-lime);
+            z-index: 3;
+            pointer-events: none;
+            opacity: 0.85;
         }
+        .corner-tl { top: 14px; left: 14px; border-right: none; border-bottom: none; border-top-left-radius: 8px; }
+        .corner-tr { top: 14px; right: 14px; border-left: none; border-bottom: none; border-top-right-radius: 8px; }
+        .corner-bl { bottom: 14px; left: 14px; border-right: none; border-top: none; border-bottom-left-radius: 8px; }
+        .corner-br { bottom: 14px; right: 14px; border-left: none; border-top: none; border-bottom-right-radius: 8px; }
 
-        .conveyor-track {
+        .showcase-badge {
             position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 9px;
-            background: var(--navy-dark);
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
-            overflow: hidden;
-        }
-
-        .conveyor-belt {
-            width: 200%;
-            height: 100%;
-            background: repeating-linear-gradient(
-                90deg,
-                var(--neon-lime) 0px,
-                var(--neon-lime) 22px,
-                var(--mystery-orange) 22px,
-                var(--mystery-orange) 28px,
-                var(--navy-dark) 28px,
-                var(--navy-dark) 40px
-            );
-            animation: moveBelt 12s linear infinite;
-        }
-
-        .logo-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 0.9rem;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-            position: relative;
-            z-index: 2;
-            animation: fadeInDown 0.6s ease-out;
-        }
-
-        .badge-ieee {
-            background: rgba(255, 255, 255, 0.12);
+            bottom: 18px;
+            left: 18px;
+            z-index: 3;
+            background: rgba(4, 33, 71, 0.82);
             backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.28);
+            border: 1px solid rgba(153, 190, 46, 0.55);
             color: #ffffff;
-            padding: 8px 20px;
+            padding: 8px 18px;
             border-radius: 30px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-        }
-
-        .badge-ieee:hover {
-            transform: translateY(-3px);
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .badge-team {
-            background: linear-gradient(135deg, var(--neon-lime), var(--lime-bright));
-            color: var(--navy-dark);
-            padding: 8px 22px;
-            border-radius: 30px;
-            font-weight: 900;
-            font-size: 0.92rem;
-            letter-spacing: 0.4px;
-            box-shadow: 0 4px 18px rgba(153, 190, 46, 0.4);
-            transition: all 0.3s ease;
-        }
-
-        .badge-team:hover {
-            transform: translateY(-3px) scale(1.04);
-            box-shadow: 0 6px 24px rgba(153, 190, 46, 0.6);
-        }
-
-        header h1 {
-            font-size: clamp(3rem, 6.5vw, 4.2rem);
-            font-weight: 900;
-            letter-spacing: 4px;
-            margin-bottom: 0.5rem;
-            position: relative;
-            z-index: 2;
-            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
-            animation: fadeInDown 0.75s ease-out;
-        }
-
-        header h1 span {
-            background: linear-gradient(90deg, var(--neon-lime), #d9f968, var(--mystery-orange));
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: gradientFlow 5s ease infinite;
-        }
-
-        header p {
-            font-size: 1.2rem;
-            color: #e0f2fe;
-            max-width: 720px;
-            margin: 0 auto 1.5rem;
-            font-weight: 600;
-            position: relative;
-            z-index: 2;
-            animation: fadeInDown 0.85s ease-out;
-        }
-
-        /* System Workflow Pills */
-        .system-flow {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 0.65rem;
-            flex-wrap: wrap;
-            margin-bottom: 2.4rem;
-            position: relative;
-            z-index: 2;
-            animation: fadeInDown 0.95s ease-out;
-        }
-
-        .flow-pill {
-            background: rgba(4, 33, 71, 0.65);
-            backdrop-filter: blur(6px);
-            border: 1px solid rgba(153, 190, 46, 0.5);
-            color: #f0f9d2;
-            padding: 6px 16px;
-            border-radius: 22px;
-            font-size: 0.84rem;
+            font-size: 0.85rem;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            transition: all 0.3s ease;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
         }
 
-        .flow-pill:hover {
-            transform: translateY(-3px) scale(1.03);
-            border-color: var(--mystery-orange);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
-        }
-
-        .flow-pill i {
+        .showcase-badge i {
             color: var(--neon-lime);
         }
 
-        .flow-arrow {
-            color: var(--mystery-orange);
-            font-size: 0.85rem;
-            animation: arrowPulse 1.4s infinite ease-in-out;
-        }
-
-        .cta-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 1.2rem;
-            flex-wrap: wrap;
-            position: relative;
-            z-index: 2;
-            animation: fadeInUp 1s ease-out;
-        }
-
-        .btn {
-            padding: 14px 34px;
-            border-radius: 30px;
-            font-weight: 800;
-            font-size: 0.96rem;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn-primary {
-            background: var(--neon-lime);
-            color: var(--navy-dark);
-            box-shadow: 0 8px 22px rgba(153, 190, 46, 0.35);
-        }
-
-        .btn-primary::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 45%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
-            transform: skewX(-25deg);
-            animation: shimmer 3.5s infinite;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-4px) scale(1.03);
-            background: var(--lime-bright);
-            box-shadow: 0 12px 28px rgba(153, 190, 46, 0.55);
-        }
-
-        .btn-outline {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(6px);
-            color: #fff;
-            border: 2px solid rgba(153, 190, 46, 0.7);
-        }
-
-        .btn-outline:hover {
-            background: var(--mystery-orange);
-            color: #fff;
-            border-color: var(--mystery-orange);
-            transform: translateY(-4px) scale(1.03);
-            box-shadow: 0 12px 28px rgba(255, 107, 26, 0.4);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 4.2rem 1.5rem;
-        }
-
-        section {
-            margin-bottom: 5.2rem;
-        }
-
-        .section-title {
-            font-size: 2.25rem;
-            font-weight: 900;
-            margin-bottom: 3rem;
+        .showcase-placeholder {
             text-align: center;
-            color: var(--navy-dark);
-            position: relative;
-            padding-bottom: 16px;
+            padding: 3.5rem 2rem;
+            color: #e0f2fe;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.9rem;
         }
 
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 95px;
-            height: 5px;
-            background: linear-gradient(90deg, var(--mystery-teal), var(--neon-lime), var(--mystery-orange));
-            border-radius: 4px;
+        .showcase-placeholder-icon {
+            width: 82px;
+            height: 82px;
+            border-radius: 22px;
+            background: rgba(153, 190, 46, 0.14);
+            border: 2px dashed var(--neon-lime);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: var(--neon-lime);
+            margin-bottom: 0.4rem;
         }
 
-        /* Video Box with Animated Glow Border */
-        .video-wrapper {
-            max-width: 920px;
-            margin: 0 auto;
-            padding: 10px;
-            background: linear-gradient(135deg, var(--navy-dark), var(--mystery-teal), var(--neon-lime), var(--mystery-orange));
-            background-size: 250% 250%;
-            animation: gradientFlow 8s ease infinite;
-            border-radius: 26px;
-            box-shadow: 0 22px 50px rgba(4, 33, 71, 0.2);
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+        .showcase-placeholder h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #ffffff;
         }
 
-        .video-wrapper:hover {
-            transform: translateY(-6px) scale(1.01);
-            box-shadow: 0 28px 60px rgba(4, 33, 71, 0.28);
-        }
-
-        .video-box {
-            position: relative;
-            width: 100%;
-            padding-bottom: 56.25%;
-            background: #000;
-            border-radius: 18px;
-            overflow: hidden;
-        }
-
-        .video-box iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
+        .showcase-placeholder p {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            max-width: 440px;
         }
 
         /* Key Specs Strip with Animated Counters */
@@ -1291,7 +957,7 @@
         </div>
         
         <div class="cta-buttons">
-            <a href="#demo" class="btn btn-primary"><i class="fa-solid fa-play"></i> Watch Live Demo</a>
+            <a href="#showcase" class="btn btn-primary"><i class="fa-solid fa-image"></i> View Project Showcase</a>
             <a href="https://drive.google.com/drive/folders/153TqOvpW1h_b_R5jk6_VITR8kQb-FXXv?usp=drive_link" target="_blank" class="btn btn-outline"><i class="fa-solid fa-file-pdf"></i> Download Full Report</a>
         </div>
 
@@ -1324,13 +990,30 @@
 
     <div class="container">
 
-        <!-- Live Demo Video Section -->
-        <section id="demo" class="reveal">
-            <h2 class="section-title">Project Live Demonstration</h2>
-            <div class="video-wrapper">
-                <div class="video-box">
-                    <!-- عدّل هنا: ضع كود فيديو اليوتيوب مكان VIDEO_ID -->
-                    <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="NEXMOVE Demo Video" allowfullscreen></iframe>
+        <!-- Project Showcase Photo Section -->
+        <section id="showcase" class="reveal">
+            <h2 class="section-title">Project Showcase</h2>
+            <div class="showcase-wrapper">
+                <div class="showcase-frame">
+                    <span class="frame-corner corner-tl"></span>
+                    <span class="frame-corner corner-tr"></span>
+                    <span class="frame-corner corner-bl"></span>
+                    <span class="frame-corner corner-br"></span>
+
+                    <!-- عدّل هنا: ضع اسم أو رابط صورة المشروع مكان project.jpg -->
+                    <img src="project.jpg" alt="NEXMOVE Automated Conveyor System" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+                    <div class="showcase-placeholder">
+                        <div class="showcase-placeholder-icon">
+                            <i class="fa-solid fa-camera-retro"></i>
+                        </div>
+                        <h3>Project Photo Frame</h3>
+                        <p>Place your project image as <strong>project.jpg</strong> in the project folder to display it here.</p>
+                    </div>
+
+                    <div class="showcase-badge">
+                        <i class="fa-solid fa-microchip"></i> NEXMOVE Hardware Prototype
+                    </div>
                 </div>
             </div>
         </section>
